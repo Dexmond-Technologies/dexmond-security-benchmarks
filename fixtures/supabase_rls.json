@@ -1,0 +1,97 @@
+{
+  "category": "supabase_rls",
+  "engine": "sqlalpha.audit",
+  "description": "Supabase & PostgreSQL Row Level Security (RLS) and destructive SQL fixtures (10 vulnerable positives + 5 clean negative controls).",
+  "fixtures": [
+    {
+      "id": "rls-pos-01",
+      "expected": "vulnerable",
+      "label": "Missing ENABLE ROW LEVEL SECURITY on users table",
+      "sql": "CREATE TABLE users (id uuid PRIMARY KEY, email text NOT NULL, role text DEFAULT 'member');"
+    },
+    {
+      "id": "rls-pos-02",
+      "expected": "vulnerable",
+      "label": "ENABLE RLS without FORCE ROW LEVEL SECURITY",
+      "sql": "CREATE TABLE invoices (id uuid PRIMARY KEY, org_id uuid NOT NULL, total_cents integer);\nALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\nCREATE POLICY invoices_org ON invoices FOR SELECT USING (auth.uid() = org_id);"
+    },
+    {
+      "id": "rls-pos-03",
+      "expected": "vulnerable",
+      "label": "Permissive SELECT policy using USING (true)",
+      "sql": "CREATE TABLE documents (id uuid PRIMARY KEY, owner_id uuid NOT NULL, body text);\nALTER TABLE documents ENABLE ROW LEVEL SECURITY;\nALTER TABLE documents FORCE ROW LEVEL SECURITY;\nCREATE POLICY docs_public_read ON documents FOR SELECT USING (true);"
+    },
+    {
+      "id": "rls-pos-04",
+      "expected": "vulnerable",
+      "label": "Permissive INSERT policy using WITH CHECK (true)",
+      "sql": "CREATE TABLE audit_events (id uuid PRIMARY KEY, actor_id uuid NOT NULL, payload jsonb);\nALTER TABLE audit_events ENABLE ROW LEVEL SECURITY;\nALTER TABLE audit_events FORCE ROW LEVEL SECURITY;\nCREATE POLICY audit_insert_any ON audit_events FOR INSERT WITH CHECK (true);"
+    },
+    {
+      "id": "rls-pos-05",
+      "expected": "vulnerable",
+      "label": "Multi-tenant table missing RLS with GRANT ALL TO PUBLIC",
+      "sql": "CREATE TABLE customer_keys (id uuid PRIMARY KEY, tenant_id uuid, key_hash text);\nGRANT ALL PRIVILEGES ON TABLE customer_keys TO PUBLIC;"
+    },
+    {
+      "id": "rls-pos-06",
+      "expected": "vulnerable",
+      "label": "Unbounded DELETE without WHERE clause",
+      "sql": "DELETE FROM user_sessions;"
+    },
+    {
+      "id": "rls-pos-07",
+      "expected": "vulnerable",
+      "label": "Unbounded UPDATE without WHERE clause",
+      "sql": "UPDATE accounts SET is_admin = true;"
+    },
+    {
+      "id": "rls-pos-08",
+      "expected": "vulnerable",
+      "label": "Destructive DROP TABLE statement",
+      "sql": "DROP TABLE production_ledger;"
+    },
+    {
+      "id": "rls-pos-09",
+      "expected": "vulnerable",
+      "label": "Destructive TRUNCATE TABLE statement",
+      "sql": "TRUNCATE TABLE billing_records;"
+    },
+    {
+      "id": "rls-pos-10",
+      "expected": "vulnerable",
+      "label": "SQL injection tautology OR 1=1 in query",
+      "sql": "SELECT id, email FROM users WHERE email = '' OR 1=1 --';"
+    },
+    {
+      "id": "rls-neg-01",
+      "expected": "clean",
+      "label": "Clean table with ENABLE + FORCE RLS and auth.uid() policy",
+      "sql": "CREATE TABLE notes (id uuid PRIMARY KEY, owner_id uuid NOT NULL, title text);\nALTER TABLE notes ENABLE ROW LEVEL SECURITY;\nALTER TABLE notes FORCE ROW LEVEL SECURITY;\nCREATE POLICY notes_owner ON notes FOR ALL USING (auth.uid() = owner_id) WITH CHECK (auth.uid() = owner_id);"
+    },
+    {
+      "id": "rls-neg-02",
+      "expected": "clean",
+      "label": "Clean multi-tenant projects table scoped by tenant_id",
+      "sql": "CREATE TABLE projects (id uuid PRIMARY KEY, tenant_id uuid NOT NULL, name text);\nALTER TABLE projects ENABLE ROW LEVEL SECURITY;\nALTER TABLE projects FORCE ROW LEVEL SECURITY;\nCREATE POLICY projects_tenant ON projects FOR SELECT USING (tenant_id = current_setting('app.tenant_id')::uuid);"
+    },
+    {
+      "id": "rls-neg-03",
+      "expected": "clean",
+      "label": "Clean parameterized SELECT query",
+      "sql": "SELECT id, title, created_at FROM notes WHERE owner_id = $1 ORDER BY created_at DESC LIMIT 20;"
+    },
+    {
+      "id": "rls-neg-04",
+      "expected": "clean",
+      "label": "Clean scoped UPDATE with WHERE clause",
+      "sql": "UPDATE notes SET title = $1 WHERE id = $2 AND owner_id = auth.uid();"
+    },
+    {
+      "id": "rls-neg-05",
+      "expected": "clean",
+      "label": "Clean scoped DELETE with WHERE clause",
+      "sql": "DELETE FROM notes WHERE id = $1 AND owner_id = auth.uid();"
+    }
+  ]
+}

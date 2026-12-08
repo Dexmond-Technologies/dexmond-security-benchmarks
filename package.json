@@ -1,0 +1,32 @@
+{
+  "name": "@dexmond/security-benchmarks",
+  "version": "1.0.0",
+  "description": "Public reproducible security benchmark suite (60 deterministic synthetic fixtures across Supabase/PostgreSQL RLS, Secrets/DLP, 17-CWE Static Sinks, and MCP 2025-06-18 Tool Poisoning).",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "bench:local": "node run_benchmark.mjs --mode local-baseline",
+    "bench:live-demo": "node run_benchmark.mjs --mode live-demo",
+    "bench:live-api": "node run_benchmark.mjs --mode live-api",
+    "test": "node test/benchmark.test.mjs"
+  },
+  "keywords": [
+    "security",
+    "benchmark",
+    "supabase",
+    "rls",
+    "dlp",
+    "cwe",
+    "mcp",
+    "devsecops",
+    "dexmond"
+  ],
+  "license": "MIT",
+  "homepage": "https://dexmond.com/integrations.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dexmond-Technologies/dexmond-security-benchmarks.git"
+  }
+}

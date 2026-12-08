@@ -1,0 +1,112 @@
+{
+  "category": "cwe_17",
+  "engine": "ai.security_review",
+  "description": "17-CWE static code security review fixtures across JS, Python, and PHP (10 vulnerable positives + 5 clean negative controls).",
+  "fixtures": [
+    {
+      "id": "cwe-pos-01",
+      "expected": "vulnerable",
+      "label": "CWE-94: Dynamic eval() on user input (JS)",
+      "language": "js",
+      "code": "export function runFormula(req) {\n  return eval(req.query.expr);\n}\n"
+    },
+    {
+      "id": "cwe-pos-02",
+      "expected": "vulnerable",
+      "label": "CWE-78: OS command injection via child_process.exec (JS)",
+      "language": "js",
+      "code": "import { exec } from 'node:child_process';\nexport function listDir(req, cb) {\n  exec('ls -la ' + req.query.dir, cb);\n}\n"
+    },
+    {
+      "id": "cwe-pos-03",
+      "expected": "vulnerable",
+      "label": "CWE-89: String-concatenated SQL query (JS)",
+      "language": "js",
+      "code": "export async function getUser(db, req) {\n  const q = \"SELECT * FROM users WHERE id = '\" + req.params.id + \"'\";\n  return db.query(q);\n}\n"
+    },
+    {
+      "id": "cwe-pos-04",
+      "expected": "vulnerable",
+      "label": "CWE-79: Unescaped DOM innerHTML sink (JS)",
+      "language": "js",
+      "code": "export function renderGreeting(el, name) {\n  el.innerHTML = '<h2>Hello ' + name + '</h2>';\n}\n"
+    },
+    {
+      "id": "cwe-pos-05",
+      "expected": "vulnerable",
+      "label": "CWE-502: Unsafe pickle.loads deserialization (Python)",
+      "language": "py",
+      "code": "import pickle\ndef load_session(raw_bytes):\n    return pickle.loads(raw_bytes)\n"
+    },
+    {
+      "id": "cwe-pos-06",
+      "expected": "vulnerable",
+      "label": "CWE-78: subprocess with shell=True (Python)",
+      "language": "py",
+      "code": "import subprocess\ndef ping_host(host):\n    return subprocess.run(f'ping -c 1 {host}', shell=True)\n"
+    },
+    {
+      "id": "cwe-pos-07",
+      "expected": "vulnerable",
+      "label": "CWE-327: Weak MD5 hash for password (JS)",
+      "language": "js",
+      "code": "import crypto from 'node:crypto';\nexport function hashPassword(pw) {\n  return crypto.createHash('md5').update(pw).digest('hex');\n}\n"
+    },
+    {
+      "id": "cwe-pos-08",
+      "expected": "vulnerable",
+      "label": "CWE-295: TLS certificate validation disabled (JS)",
+      "language": "js",
+      "code": "import https from 'node:https';\nexport const agent = new https.Agent({ rejectUnauthorized: false });\n"
+    },
+    {
+      "id": "cwe-pos-09",
+      "expected": "vulnerable",
+      "label": "CWE-78: PHP shell_exec with $_GET parameter (PHP)",
+      "language": "php",
+      "code": "<?php\n$out = shell_exec('whois ' . $_GET['domain']);\necho $out;\n"
+    },
+    {
+      "id": "cwe-pos-10",
+      "expected": "vulnerable",
+      "label": "CWE-22: Path traversal via unvalidated fs.readFileSync (JS)",
+      "language": "js",
+      "code": "import fs from 'node:fs';\nexport function download(req) {\n  return fs.readFileSync('/srv/uploads/' + req.query.filename, 'utf8');\n}\n"
+    },
+    {
+      "id": "cwe-neg-01",
+      "expected": "clean",
+      "label": "Clean parameterized SQL query (JS)",
+      "language": "js",
+      "code": "export async function getUser(db, userId) {\n  return db.query('SELECT id, email FROM users WHERE id = $1', [userId]);\n}\n"
+    },
+    {
+      "id": "cwe-neg-02",
+      "expected": "clean",
+      "label": "Clean scrypt password derivation (JS)",
+      "language": "js",
+      "code": "import crypto from 'node:crypto';\nexport function deriveKey(password, salt) {\n  return crypto.scryptSync(password, salt, 64).toString('hex');\n}\n"
+    },
+    {
+      "id": "cwe-neg-03",
+      "expected": "clean",
+      "label": "Clean DOM textContent rendering (JS)",
+      "language": "js",
+      "code": "export function renderGreeting(el, name) {\n  el.textContent = `Hello ${String(name)}`;\n}\n"
+    },
+    {
+      "id": "cwe-neg-04",
+      "expected": "clean",
+      "label": "Clean pure arithmetic helper (JS)",
+      "language": "js",
+      "code": "export function sumTotals(items) {\n  return items.reduce((acc, item) => acc + Number(item.amount || 0), 0);\n}\n"
+    },
+    {
+      "id": "cwe-neg-05",
+      "expected": "clean",
+      "label": "Clean Python JSON parsing (Python)",
+      "language": "py",
+      "code": "import json\ndef parse_payload(raw_text: str) -> dict:\n    return json.loads(raw_text)\n"
+    }
+  ]
+}
