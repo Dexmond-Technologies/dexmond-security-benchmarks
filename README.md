@@ -65,6 +65,21 @@ Measured locally with `node run_benchmark.mjs --mode local-baseline` (Node v24.2
 - **Live engine verification:** All 4 engines (`sqlalpha.audit`, `shield.dlp_scan`, `ai.security_review`, `shield.mcp_audit`) were verified live against `https://dexmond.com/api/demo.php` on 2026-12-08 (clean controls returned `0` findings; vulnerable fixtures returned expected `AWS_ACCESS_KEY`, `missing_rls_enable` / `permissive_rls_using_true`, `RCE_EVAL_EXEC`, and `MCP-POISON-003` / `MCP-POISON-004` / `MCP-AUTH-001` / `MCP-ANN-001` findings).
 - **Full 60-fixture unauthenticated demo run:** Because `https://dexmond.com/api/demo.php` enforces a public per-IP rate limit, running all 60 fixtures unauthenticated hit `HTTP 429` after prior sandbox requests (`2/60` evaluated: 2 TP, 0 FN; `58` explicitly reported as `rate_limited` and never substituted). To evaluate all 60/60 fixtures against live Dexmond engines without sandbox throttling, run `--mode live-api` with a free `DEXMOND_API_KEY`.
 
+### C. Real-World Public Audit: All 327 Official Docker MCP Registry Servers
+Beyond synthetic fixtures, [`mcp_registry_audit/run_registry_audit.mjs`](mcp_registry_audit/run_registry_audit.mjs) deterministically audited **all 327 official MCP server manifests** (`250` container + `77` remote) and **755 real production MCP tools** in [`docker/mcp-registry`](https://github.com/docker/mcp-registry) at commit `7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c` (`2026-12-11`):
+
+- **97.6% (`244 / 250`)** of container-packaged MCP servers declare **no network egress restriction** (`run.allowHosts` or `disableNetwork: true`) — only `3` declare `allowHosts` and `3` run offline.
+- **60.4% (`151 / 250`)** of container MCP servers hold **live API secrets with zero egress host allowlist**.
+- **100.0% (`79 / 79`)** of destructive-named tools across the `28` populated `tools.json` catalogs (`755` total tools) lack MCP `2025-06-18` `annotations.destructiveHint`.
+- **51.1% (`167 / 327`)** require static long-lived secrets without OAuth (`42 / 327` use OAuth); **`9`** explicitly `(Archived)` servers remain listed; **`0`** explicit prompt-poisoning or invisible-Unicode smuggling hits were found in the official registry manifests.
+
+Full per-server table, scoring formula, and limitations: **[`mcp_registry_audit/REPORT.md`](mcp_registry_audit/REPORT.md)** · Raw machine-readable output: **[`mcp_registry_audit/RESULTS.json`](mcp_registry_audit/RESULTS.json)**.
+
+```bash
+git clone --depth 1 https://github.com/docker/mcp-registry.git /tmp/mcp-registry
+node mcp_registry_audit/run_registry_audit.mjs --registry-dir /tmp/mcp-registry
+```
+
 ## Using With Dexmond GitHub Action & Pre-Commit
 
 - **CI/CD PR Gate:** [`Dexmond-Technologies/dexmond-gate-action`](https://github.com/Dexmond-Technologies/dexmond-gate-action)
