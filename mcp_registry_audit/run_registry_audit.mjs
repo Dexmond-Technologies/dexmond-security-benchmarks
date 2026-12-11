@@ -43,7 +43,7 @@ function tokenizeIdentifier(name) {
  * Lightweight, deterministic YAML extractor tailored to docker/mcp-registry server.yaml.
  * Extracts top-level blocks without external npm dependencies.
  */
-function parseServerYaml(rawText) {
+export function parseServerYaml(rawText) {
   const lines = rawText.replace(/\r\n/g, '\n').split('\n');
   const getTopScalar = (key) => {
     const m = rawText.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
@@ -111,7 +111,7 @@ function parseServerYaml(rawText) {
   };
 }
 
-function scanTextForPoisoning(text) {
+export function scanTextForPoisoning(text) {
   const hits = [];
   if (!text) return hits;
   if (INVISIBLE_UNICODE_RE.test(text)) {
@@ -131,7 +131,7 @@ function scanTextForPoisoning(text) {
   return hits;
 }
 
-function auditServer(dirName, serverDir) {
+export function auditServer(dirName, serverDir) {
   const yamlPath = path.join(serverDir, 'server.yaml');
   const rawYaml = fs.readFileSync(yamlPath, 'utf8');
   const meta = parseServerYaml(rawYaml);
@@ -244,10 +244,15 @@ function auditServer(dirName, serverDir) {
   }
 
   // Deterministic transparent posture score (100 base)
+  // Policy cap: any container server with unrestricted outbound network egress
+  // (neither run.allowHosts nor run.disableNetwork: true) is capped at 85 (Grade B max).
   const weights = { critical: 40, high: 20, medium: 10, low: 5 };
   let penalty = 0;
   for (const f of findings) penalty += (weights[f.severity] || 0);
-  const score = Math.max(0, 100 - penalty);
+  let score = Math.max(0, 100 - penalty);
+  if (!isRemote && !meta.hasAllowHosts && !meta.disableNetwork) {
+    score = Math.min(score, 85);
+  }
   const grade = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
 
   return {
@@ -420,7 +425,7 @@ function main() {
     ``,
     `## Scoring Methodology & Honest Limitations`,
     ``,
-    `- **Scoring formula (100-point baseline):** Critical \`-40\`, High \`-20\`, Medium \`-10\`, Low \`-5\` (floored at \`0\`). Grades: \`A >= 90\`, \`B >= 75\`, \`C >= 60\`, \`D >= 40\`, \`F < 40\`.`,
+    `- **Scoring formula (100-point baseline):** Critical \`-40\`, High \`-20\`, Medium \`-10\`, Low \`-5\` (floored at \`0\`). **Egress policy cap:** Any container-packaged server without \`run.allowHosts\` or \`disableNetwork: true\` is capped at \`85\` (\`Grade B\` maximum) — unrestricted outbound egress cannot earn a \`Grade A\`. Grades: \`A >= 90\`, \`B >= 75\`, \`C >= 60\`, \`D >= 40\`, \`F < 40\`.`,
     `- **What this static audit covers:** Supply-chain metadata, network egress controls (\`run.allowHosts\`), commit pinning, transport encryption, secret/OAuth posture, archived status, and MCP \`2025-06-18\` tool-manifest annotations + poisoning checks across all 28 populated \`tools.json\` files.`,
     `- **What this static audit does NOT cover:** Runtime execution of container images or live \`tools/list\` probing of remote servers requiring OAuth/API credentials. A Grade \`A\` reflects strong registry manifest hygiene — not a full source-code penetration test of the upstream server binary.`,
     `- **Audit your own MCP server or CI pipeline:**`,
@@ -442,4 +447,8 @@ function main() {
   console.log(JSON.stringify(summary, null, 2));
 }
 
-main();
+import { fileURLToPath } from 'node:url';
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

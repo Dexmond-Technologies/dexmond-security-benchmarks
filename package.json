@@ -10,7 +10,8 @@
     "bench:local": "node run_benchmark.mjs --mode local-baseline",
     "bench:live-demo": "node run_benchmark.mjs --mode live-demo",
     "bench:live-api": "node run_benchmark.mjs --mode live-api",
-    "test": "node test/benchmark.test.mjs"
+    "bench:oss": "node compare_oss_tools.mjs --out-json OSS_COMPARISON.json --out-md OSS_COMPARISON.md",
+    "test": "node test/benchmark.test.mjs && node test/registry_audit.test.mjs"
   },
   "keywords": [
     "security",

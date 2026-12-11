@@ -80,6 +80,18 @@ git clone --depth 1 https://github.com/docker/mcp-registry.git /tmp/mcp-registry
 node mcp_registry_audit/run_registry_audit.mjs --registry-dir /tmp/mcp-registry
 ```
 
+### D. Honest Head-to-Head OSS Scanner Comparison (Gitleaks `8.30.1` & Semgrep `1.161.0`)
+Measured live against the exact same 60 fixtures via [`compare_oss_tools.mjs`](compare_oss_tools.mjs) (`npm run bench:oss`), documenting exact misses and synthetic-corpus caveats:
+
+| Threat Surface (10 Pos / 5 Neg) | Dexmond Shield (`local-baseline`) | Gitleaks (`8.30.1`) | Semgrep (`1.161.0`, `p/security-audit` + `p/secrets`) |
+|---|---|---|---|
+| `supabase_rls` | 100.0% (10/10) · FPR 0.0% | 0.0% (0/10) · FPR 0.0% | 0.0% (0/10) · FPR 0.0% |
+| `secrets_dlp` | 100.0% (10/10) · FPR 0.0% | 60.0% (6/10) · FPR 0.0% | 20.0% (2/10) · FPR 0.0% |
+| `cwe_17` | 100.0% (10/10) · FPR 0.0% | 0.0% (0/10) · FPR 0.0% | 20.0% (2/10) · FPR 0.0% |
+| `mcp_2025_06_18` | 100.0% (10/10) · FPR 0.0% | 0.0% (0/10) · FPR 0.0% | 0.0% (0/10) · FPR 0.0% |
+
+Full breakdown & fairness caveats (including Gitleaks' intentional allowlisting of AWS example key `AKIAIOSFODNN7EXAMPLE`): **[`OSS_COMPARISON.md`](OSS_COMPARISON.md)** · Raw JSON: **[`OSS_COMPARISON.json`](OSS_COMPARISON.json)**.
+
 ## Using With Dexmond GitHub Action & Pre-Commit
 
 - **CI/CD PR Gate:** [`Dexmond-Technologies/dexmond-gate-action`](https://github.com/Dexmond-Technologies/dexmond-gate-action)

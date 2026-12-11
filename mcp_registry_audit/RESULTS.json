@@ -1,6 +1,6 @@
 {
   "summary": {
-    "measured_utc": "2026-12-11T23:00:41.881Z",
+    "measured_utc": "2026-12-11T23:44:17.610Z",
     "source_repo": "https://github.com/docker/mcp-registry",
     "source_commit": "7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c",
     "total_servers": 327,
@@ -11,8 +11,8 @@
     "destructive_tools_found": 79,
     "unannotated_destructive_tools": 79,
     "grades": {
-      "A": 149,
-      "B": 154,
+      "A": 83,
+      "B": 220,
       "C": 21,
       "D": 3,
       "F": 0
@@ -176,8 +176,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -204,8 +204,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -232,8 +232,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -356,8 +356,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -596,8 +596,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -836,8 +836,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -864,8 +864,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -892,8 +892,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -920,8 +920,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -982,8 +982,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1010,8 +1010,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1038,8 +1038,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1208,8 +1208,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1236,8 +1236,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1332,8 +1332,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1360,8 +1360,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1388,8 +1388,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1450,8 +1450,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1478,8 +1478,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1540,8 +1540,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1602,8 +1602,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1664,8 +1664,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1692,8 +1692,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1720,8 +1720,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -1986,8 +1986,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -2897,8 +2897,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -3186,8 +3186,8 @@
       "tools_count": 5,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -3214,8 +3214,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -3365,8 +3365,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -3596,8 +3596,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -3864,8 +3864,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -4171,8 +4171,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -4924,8 +4924,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5054,8 +5054,8 @@
       "tools_count": 3,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5531,8 +5531,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5559,8 +5559,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5655,8 +5655,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5683,8 +5683,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5711,8 +5711,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -5918,8 +5918,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6043,8 +6043,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6309,8 +6309,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6405,8 +6405,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6433,8 +6433,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6516,8 +6516,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6544,8 +6544,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6775,8 +6775,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -6837,8 +6837,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7085,8 +7085,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7147,8 +7147,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7332,8 +7332,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7524,8 +7524,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7573,8 +7573,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -7724,8 +7724,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -8011,8 +8011,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -8135,8 +8135,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -8252,8 +8252,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -8396,8 +8396,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9125,8 +9125,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9289,8 +9289,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9351,8 +9351,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9379,8 +9379,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9601,8 +9601,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9629,8 +9629,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9768,8 +9768,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",
@@ -9851,8 +9851,8 @@
       "tools_count": 0,
       "destructive_tools": 0,
       "unannotated_destructive": 0,
-      "score": 90,
-      "grade": "A",
+      "score": 85,
+      "grade": "B",
       "findings": [
         {
           "rule": "MCP_UNRESTRICTED_EGRESS",

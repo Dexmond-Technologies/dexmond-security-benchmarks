@@ -21,8 +21,8 @@
 
 | Grade | Score Range | Servers | Share |
 |---|---|---:|---:|
-| **A** | 90–100 | 149 | 45.6% |
-| **B** | 75–89 | 154 | 47.1% |
+| **A** | 90–100 | 83 | 25.4% |
+| **B** | 75–89 | 220 | 67.3% |
 | **C** | 60–74 | 21 | 6.4% |
 | **D** | 40–59 | 3 | 0.9% |
 | **F** | 0–39 | 0 | 0.0% |
@@ -47,7 +47,7 @@
 | `github-official` | container | Yes | Yes | Yes | 0 | 100 | **A** | None |
 | `stripe` | container | No | Yes | No | 0 | 65 | **C** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH`, `MCP_PERMISSIVE_TOOLS_ALL` |
 | `stripe-remote` | remote | n/a (remote) | n/a | Yes | 25 | 90 | **A** | `MCP_UNANNOTATED_DESTRUCTIVE_TOOLS` |
-| `playwright` | container | No | Yes | No | 0 | 90 | **A** | `MCP_UNRESTRICTED_EGRESS` |
+| `playwright` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS` |
 | `slack` | container | No | Yes | No | 0 | 65 | **C** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH`, `MCP_ARCHIVED_SERVER` |
 | `SQLite` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS`, `MCP_HOST_VOLUME_MOUNT`, `MCP_ARCHIVED_SERVER` |
 | `cloudflare-observability` | remote | n/a (remote) | n/a | Yes | 0 | 100 | **A** | None |
@@ -56,7 +56,7 @@
 | `sentry` | container | No | Yes | No | 0 | 65 | **C** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH`, `MCP_ARCHIVED_SERVER` |
 | `grafana` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
 | `aws-api` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
-| `aws-terraform` | container | No | Yes | No | 0 | 90 | **A** | `MCP_UNRESTRICTED_EGRESS` |
+| `aws-terraform` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS` |
 | `kubernetes` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS`, `MCP_HOST_VOLUME_MOUNT` |
 | `mongodb` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
 | `redis` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
@@ -71,7 +71,7 @@
 | `obsidian` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
 | `filesystem` | container | Offline | Yes | No | 0 | 95 | **A** | `MCP_HOST_VOLUME_MOUNT` |
 | `git` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS`, `MCP_HOST_VOLUME_MOUNT` |
-| `fetch` | container | No | Yes | No | 0 | 90 | **A** | `MCP_UNRESTRICTED_EGRESS` |
+| `fetch` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS` |
 | `memory` | container | No | Yes | No | 0 | 85 | **B** | `MCP_UNRESTRICTED_EGRESS`, `MCP_HOST_VOLUME_MOUNT` |
 | `dockerhub` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
 | `neon` | container | No | Yes | No | 0 | 75 | **B** | `MCP_UNRESTRICTED_EGRESS_WITH_SECRETS`, `MCP_STATIC_SECRETS_NO_OAUTH` |
@@ -101,11 +101,11 @@
 
 ## Strong Posture Examples (Grade A)
 
-`ais-fleet`, `amazon-bedrock-agentcore`, `amazon-kendra-index`, `amazon-neptune`, `apify`, `apollo-mcp-server`, `asana`, `ast-grep`, `astro-docs`, `atlas-docs`, `atlassian-remote`, `audioscrape`, `aws-bedrock-data-automation`, `aws-cdk-mcp-server`, `aws-core-mcp-server`
+`ais-fleet`, `apify`, `asana`, `ast-grep`, `astro-docs`, `atlassian-remote`, `audioscrape`, `brightdata`, `carbon-voice`, `circleci`, `close`, `cloudflare-ai-gateway`, `cloudflare-audit-logs`, `cloudflare-autorag`, `cloudflare-browser-rendering`
 
 ## Scoring Methodology & Honest Limitations
 
-- **Scoring formula (100-point baseline):** Critical `-40`, High `-20`, Medium `-10`, Low `-5` (floored at `0`). Grades: `A >= 90`, `B >= 75`, `C >= 60`, `D >= 40`, `F < 40`.
+- **Scoring formula (100-point baseline):** Critical `-40`, High `-20`, Medium `-10`, Low `-5` (floored at `0`). **Egress policy cap:** Any container-packaged server without `run.allowHosts` or `disableNetwork: true` is capped at `85` (`Grade B` maximum) — unrestricted outbound egress cannot earn a `Grade A`. Grades: `A >= 90`, `B >= 75`, `C >= 60`, `D >= 40`, `F < 40`.
 - **What this static audit covers:** Supply-chain metadata, network egress controls (`run.allowHosts`), commit pinning, transport encryption, secret/OAuth posture, archived status, and MCP `2025-06-18` tool-manifest annotations + poisoning checks across all 28 populated `tools.json` files.
 - **What this static audit does NOT cover:** Runtime execution of container images or live `tools/list` probing of remote servers requiring OAuth/API credentials. A Grade `A` reflects strong registry manifest hygiene — not a full source-code penetration test of the upstream server binary.
 - **Audit your own MCP server or CI pipeline:**

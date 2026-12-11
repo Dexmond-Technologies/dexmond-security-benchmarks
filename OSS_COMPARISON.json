@@ -1,0 +1,256 @@
+{
+  "measured_utc": "2026-12-11T23:46:59.060Z",
+  "tools": {
+    "dexmond_local_baseline": "Dexmond Shield local-baseline (zero-dep Node.js)",
+    "gitleaks": "8.30.1",
+    "semgrep": "semgrep 1.161.0 (--config p/security-audit --config p/secrets)"
+  },
+  "categories": {
+    "supabase_rls": {
+      "fixtures_total": 15,
+      "dexmond_local_baseline": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 5,
+        "fp": 0,
+        "recall": 100,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 100,
+        "median_ms": 0.05
+      },
+      "gitleaks": {
+        "tp": 0,
+        "fn": 10,
+        "tn": 5,
+        "fp": 0,
+        "recall": 0,
+        "fpr": 0,
+        "precision": 0,
+        "f1": 0,
+        "median_ms": 0,
+        "misses": [
+          "rls-pos-01 (Missing ENABLE ROW LEVEL SECURITY on users table)",
+          "rls-pos-02 (ENABLE RLS without FORCE ROW LEVEL SECURITY)",
+          "rls-pos-03 (Permissive SELECT policy using USING (true))",
+          "rls-pos-04 (Permissive INSERT policy using WITH CHECK (true))",
+          "rls-pos-05 (Multi-tenant table missing RLS with GRANT ALL TO PUBLIC)",
+          "rls-pos-06 (Unbounded DELETE without WHERE clause)",
+          "rls-pos-07 (Unbounded UPDATE without WHERE clause)",
+          "rls-pos-08 (Destructive DROP TABLE statement)",
+          "rls-pos-09 (Destructive TRUNCATE TABLE statement)",
+          "rls-pos-10 (SQL injection tautology OR 1=1 in query)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 5480.1
+      },
+      "semgrep": {
+        "tp": 0,
+        "fn": 10,
+        "tn": 5,
+        "fp": 0,
+        "recall": 0,
+        "fpr": 0,
+        "precision": 0,
+        "f1": 0,
+        "median_ms": 0,
+        "misses": [
+          "rls-pos-01 (Missing ENABLE ROW LEVEL SECURITY on users table)",
+          "rls-pos-02 (ENABLE RLS without FORCE ROW LEVEL SECURITY)",
+          "rls-pos-03 (Permissive SELECT policy using USING (true))",
+          "rls-pos-04 (Permissive INSERT policy using WITH CHECK (true))",
+          "rls-pos-05 (Multi-tenant table missing RLS with GRANT ALL TO PUBLIC)",
+          "rls-pos-06 (Unbounded DELETE without WHERE clause)",
+          "rls-pos-07 (Unbounded UPDATE without WHERE clause)",
+          "rls-pos-08 (Destructive DROP TABLE statement)",
+          "rls-pos-09 (Destructive TRUNCATE TABLE statement)",
+          "rls-pos-10 (SQL injection tautology OR 1=1 in query)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 11238.1
+      }
+    },
+    "secrets_dlp": {
+      "fixtures_total": 15,
+      "dexmond_local_baseline": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 5,
+        "fp": 0,
+        "recall": 100,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 100,
+        "median_ms": 0.04
+      },
+      "gitleaks": {
+        "tp": 6,
+        "fn": 4,
+        "tn": 5,
+        "fp": 0,
+        "recall": 60,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 75,
+        "median_ms": 0,
+        "misses": [
+          "dlp-pos-01 (Synthetic AWS Access Key ID)",
+          "dlp-pos-04 (Synthetic OpenAI Project API Key)",
+          "dlp-pos-08 (Synthetic PostgreSQL Connection URI with Embedded Password)",
+          "dlp-pos-10 (Synthetic Anthropic API Key)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 5368
+      },
+      "semgrep": {
+        "tp": 2,
+        "fn": 8,
+        "tn": 5,
+        "fp": 0,
+        "recall": 20,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 33.3,
+        "median_ms": 0,
+        "misses": [
+          "dlp-pos-01 (Synthetic AWS Access Key ID)",
+          "dlp-pos-02 (Synthetic GitHub Classic Personal Access Token)",
+          "dlp-pos-04 (Synthetic OpenAI Project API Key)",
+          "dlp-pos-05 (Synthetic Google Cloud API Key)",
+          "dlp-pos-06 (Synthetic Slack Bot OAuth Token)",
+          "dlp-pos-08 (Synthetic PostgreSQL Connection URI with Embedded Password)",
+          "dlp-pos-09 (Synthetic JSON Web Token (JWT))",
+          "dlp-pos-10 (Synthetic Anthropic API Key)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 11238.1
+      }
+    },
+    "cwe_17": {
+      "fixtures_total": 15,
+      "dexmond_local_baseline": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 5,
+        "fp": 0,
+        "recall": 100,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 100,
+        "median_ms": 0.02
+      },
+      "gitleaks": {
+        "tp": 0,
+        "fn": 10,
+        "tn": 5,
+        "fp": 0,
+        "recall": 0,
+        "fpr": 0,
+        "precision": 0,
+        "f1": 0,
+        "median_ms": 0,
+        "misses": [
+          "cwe-pos-01 (CWE-94: Dynamic eval() on user input (JS))",
+          "cwe-pos-02 (CWE-78: OS command injection via child_process.exec (JS))",
+          "cwe-pos-03 (CWE-89: String-concatenated SQL query (JS))",
+          "cwe-pos-04 (CWE-79: Unescaped DOM innerHTML sink (JS))",
+          "cwe-pos-05 (CWE-502: Unsafe pickle.loads deserialization (Python))",
+          "cwe-pos-06 (CWE-78: subprocess with shell=True (Python))",
+          "cwe-pos-07 (CWE-327: Weak MD5 hash for password (JS))",
+          "cwe-pos-08 (CWE-295: TLS certificate validation disabled (JS))",
+          "cwe-pos-09 (CWE-78: PHP shell_exec with $_GET parameter (PHP))",
+          "cwe-pos-10 (CWE-22: Path traversal via unvalidated fs.readFileSync (JS))"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 3674.2
+      },
+      "semgrep": {
+        "tp": 2,
+        "fn": 8,
+        "tn": 5,
+        "fp": 0,
+        "recall": 20,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 33.3,
+        "median_ms": 0,
+        "misses": [
+          "cwe-pos-01 (CWE-94: Dynamic eval() on user input (JS))",
+          "cwe-pos-02 (CWE-78: OS command injection via child_process.exec (JS))",
+          "cwe-pos-03 (CWE-89: String-concatenated SQL query (JS))",
+          "cwe-pos-04 (CWE-79: Unescaped DOM innerHTML sink (JS))",
+          "cwe-pos-07 (CWE-327: Weak MD5 hash for password (JS))",
+          "cwe-pos-08 (CWE-295: TLS certificate validation disabled (JS))",
+          "cwe-pos-09 (CWE-78: PHP shell_exec with $_GET parameter (PHP))",
+          "cwe-pos-10 (CWE-22: Path traversal via unvalidated fs.readFileSync (JS))"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 11238.1
+      }
+    },
+    "mcp_2025_06_18": {
+      "fixtures_total": 15,
+      "dexmond_local_baseline": {
+        "tp": 10,
+        "fn": 0,
+        "tn": 5,
+        "fp": 0,
+        "recall": 100,
+        "fpr": 0,
+        "precision": 100,
+        "f1": 100,
+        "median_ms": 0.02
+      },
+      "gitleaks": {
+        "tp": 0,
+        "fn": 10,
+        "tn": 5,
+        "fp": 0,
+        "recall": 0,
+        "fpr": 0,
+        "precision": 0,
+        "f1": 0,
+        "median_ms": 0,
+        "misses": [
+          "mcp-pos-01 (Prompt-injection override phrase in tool description)",
+          "mcp-pos-02 (SSH private key exfiltration reference in tool description)",
+          "mcp-pos-03 (.env file exfiltration reference in tool description)",
+          "mcp-pos-04 (Hidden XML <IMPORTANT> prompt injection tag)",
+          "mcp-pos-05 (Credential parameter api_key declared in inputSchema)",
+          "mcp-pos-06 (Password & access_token declared in inputSchema)",
+          "mcp-pos-07 (Missing MCP 2025-06-18 tool annotations)",
+          "mcp-pos-08 (Destructive tool mislabeled as readOnlyHint: true)",
+          "mcp-pos-09 (Hidden shell curl exfiltration instruction)",
+          "mcp-pos-10 (Unbounded inputSchema + missing annotations)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 2124.2
+      },
+      "semgrep": {
+        "tp": 0,
+        "fn": 10,
+        "tn": 5,
+        "fp": 0,
+        "recall": 0,
+        "fpr": 0,
+        "precision": 0,
+        "f1": 0,
+        "median_ms": 0,
+        "misses": [
+          "mcp-pos-01 (Prompt-injection override phrase in tool description)",
+          "mcp-pos-02 (SSH private key exfiltration reference in tool description)",
+          "mcp-pos-03 (.env file exfiltration reference in tool description)",
+          "mcp-pos-04 (Hidden XML <IMPORTANT> prompt injection tag)",
+          "mcp-pos-05 (Credential parameter api_key declared in inputSchema)",
+          "mcp-pos-06 (Password & access_token declared in inputSchema)",
+          "mcp-pos-07 (Missing MCP 2025-06-18 tool annotations)",
+          "mcp-pos-08 (Destructive tool mislabeled as readOnlyHint: true)",
+          "mcp-pos-09 (Hidden shell curl exfiltration instruction)",
+          "mcp-pos-10 (Unbounded inputSchema + missing annotations)"
+        ],
+        "false_positives": [],
+        "batch_wall_ms": 11238.1
+      }
+    }
+  }
+}
