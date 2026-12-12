@@ -1,0 +1,30 @@
+# 25 Real Third-Party Public Supabase & PostgreSQL Open-Source Repositories
+# Audited deterministically via GitHub Git Trees API + raw.githubusercontent.com
+# Original 7 repos (preserved for longitudinal continuity):
+gronxb/hot-updater
+akdeb/ElatoAI
+supabase-community/supabase-by-example
+vercel/nextjs-subscription-payments
+scosman/CMSaasStarter
+supabase-community/nextjs-openai-doc-search
+supabase-community/expo-stripe-payments-with-supabase-functions
+
+# 18 additional high-star public Supabase & PostgreSQL OSS repos:
+hoppscotch/hoppscotch
+twentyhq/twenty
+umami-software/umami
+mckaywrigley/chatbot-ui
+documenso/documenso
+midday-ai/midday
+logto-io/logto
+openstatusHQ/openstatus
+supabase/realtime
+supabase-community/database-build
+gridaco/grida
+supabase/auth
+classroomio/classroomio
+supabase/storage
+devtodollars/mvp-boilerplate
+usebasejump/basejump
+supabase-community/supabase-kubernetes
+supabase-community/chatgpt-your-files

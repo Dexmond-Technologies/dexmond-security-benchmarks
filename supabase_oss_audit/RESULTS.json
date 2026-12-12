@@ -1,34 +1,88 @@
 {
   "summary": {
-    "measured_utc": "2026-12-12T00:42:19.390Z",
-    "repos_audited": 7,
-    "repos_with_final_schema_findings": 7,
-    "sql_files_audited": 54,
-    "dexmond_rlsguard_final_schema_findings": 113,
-    "dexmond_rlsguard_per_file_findings": 168,
-    "gitleaks_sql_findings": 0,
+    "measured_utc": "2026-12-12T01:21:04.650Z",
+    "repos_audited": 25,
+    "repos_with_final_schema_findings": 23,
+    "total_github_stars": 311319,
+    "sql_files_audited": 1078,
+    "dexmond_rlsguard_final_schema_findings": 854,
+    "dexmond_rlsguard_per_file_findings": 1030,
+    "gitleaks_sql_findings": 2,
     "semgrep_sql_findings": 0,
     "gitleaks_version": "8.30.1",
     "semgrep_version": "1.161.0",
     "final_schema_rule_totals": {
-      "DEXMOND_RLS_MISSING_FORCE": 48,
-      "DEXMOND_RLS_PERMISSIVE_TRUE": 20,
-      "DEXMOND_RLS_ANON_GRANT": 9,
-      "DEXMOND_RLS_MISSING_ENABLE": 29,
-      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 7
+      "DEXMOND_RLS_MISSING_FORCE": 205,
+      "DEXMOND_RLS_PERMISSIVE_TRUE": 68,
+      "DEXMOND_RLS_ANON_GRANT": 111,
+      "DEXMOND_RLS_MISSING_ENABLE": 432,
+      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 38
     },
     "per_file_rule_totals": {
-      "DEXMOND_RLS_MISSING_FORCE": 65,
-      "DEXMOND_RLS_PERMISSIVE_TRUE": 20,
-      "DEXMOND_RLS_ANON_GRANT": 9,
-      "DEXMOND_RLS_MISSING_ENABLE": 69,
-      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 5
+      "DEXMOND_RLS_MISSING_FORCE": 288,
+      "DEXMOND_RLS_PERMISSIVE_TRUE": 68,
+      "DEXMOND_RLS_ANON_GRANT": 111,
+      "DEXMOND_RLS_MISSING_ENABLE": 525,
+      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 38
     }
   },
   "repos": [
     {
+      "repo": "gridaco/grida",
+      "commit": "1bc64e08480d",
+      "stars": 2742,
+      "sql_files": 117,
+      "files_flagged_per_file": 35,
+      "per_file_findings": 293,
+      "final_schema_findings": 244,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 7,
+        "DEXMOND_RLS_MISSING_FORCE": 89,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 35,
+        "DEXMOND_RLS_ANON_GRANT": 96,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 17
+      }
+    },
+    {
+      "repo": "classroomio/classroomio",
+      "commit": "ce0e0767c7ac",
+      "stars": 1757,
+      "sql_files": 69,
+      "files_flagged_per_file": 21,
+      "per_file_findings": 147,
+      "final_schema_findings": 146,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 146
+      }
+    },
+    {
+      "repo": "logto-io/logto",
+      "commit": "dab09dc636a2",
+      "stars": 15064,
+      "sql_files": 83,
+      "files_flagged_per_file": 79,
+      "per_file_findings": 79,
+      "final_schema_findings": 79,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 79
+      }
+    },
+    {
+      "repo": "documenso/documenso",
+      "commit": "d95266f575cc",
+      "stars": 16071,
+      "sql_files": 173,
+      "files_flagged_per_file": 40,
+      "per_file_findings": 69,
+      "final_schema_findings": 68,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 68
+      }
+    },
+    {
       "repo": "gronxb/hot-updater",
       "commit": "ae77014a0cae",
+      "stars": 1875,
       "sql_files": 6,
       "files_flagged_per_file": 6,
       "per_file_findings": 98,
@@ -39,8 +93,48 @@
       }
     },
     {
+      "repo": "umami-software/umami",
+      "commit": "71b7be542490",
+      "stars": 40738,
+      "sql_files": 48,
+      "files_flagged_per_file": 24,
+      "per_file_findings": 53,
+      "final_schema_findings": 45,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 45
+      }
+    },
+    {
+      "repo": "supabase/storage",
+      "commit": "0e5275677923",
+      "stars": 1360,
+      "sql_files": 120,
+      "files_flagged_per_file": 17,
+      "per_file_findings": 37,
+      "final_schema_findings": 37,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 16,
+        "DEXMOND_RLS_MISSING_FORCE": 13,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 8
+      }
+    },
+    {
+      "repo": "mckaywrigley/chatbot-ui",
+      "commit": "81328b61d2a4",
+      "stars": 33291,
+      "sql_files": 26,
+      "files_flagged_per_file": 17,
+      "per_file_findings": 36,
+      "final_schema_findings": 36,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 26,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 10
+      }
+    },
+    {
       "repo": "akdeb/ElatoAI",
       "commit": "f363ba2e7f04",
+      "stars": 2139,
       "sql_files": 14,
       "files_flagged_per_file": 1,
       "per_file_findings": 26,
@@ -52,46 +146,164 @@
       }
     },
     {
-      "repo": "supabase-community/supabase-by-example",
-      "commit": "a40be7fe6e18",
-      "sql_files": 45,
-      "files_flagged_per_file": 5,
-      "per_file_findings": 20,
-      "final_schema_findings": 12,
+      "repo": "hoppscotch/hoppscotch",
+      "commit": "f690151d3f26",
+      "stars": 81094,
+      "sql_files": 22,
+      "files_flagged_per_file": 6,
+      "per_file_findings": 23,
+      "final_schema_findings": 23,
       "final_schema_rules": {
-        "DEXMOND_RLS_MISSING_FORCE": 2,
-        "DEXMOND_RLS_PERMISSIVE_TRUE": 5,
-        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 5
+        "DEXMOND_RLS_MISSING_ENABLE": 23
+      }
+    },
+    {
+      "repo": "supabase/realtime",
+      "commit": "dc27044f0866",
+      "stars": 7707,
+      "sql_files": 81,
+      "files_flagged_per_file": 50,
+      "per_file_findings": 58,
+      "final_schema_findings": 13,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 3,
+        "DEXMOND_RLS_MISSING_ENABLE": 7,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 3
+      }
+    },
+    {
+      "repo": "devtodollars/mvp-boilerplate",
+      "commit": "7b450887df87",
+      "stars": 997,
+      "sql_files": 7,
+      "files_flagged_per_file": 4,
+      "per_file_findings": 26,
+      "final_schema_findings": 13,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 7,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 6
+      }
+    },
+    {
+      "repo": "twentyhq/twenty",
+      "commit": "412fc17be792",
+      "stars": 62162,
+      "sql_files": 16,
+      "files_flagged_per_file": 10,
+      "per_file_findings": 10,
+      "final_schema_findings": 10,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 10
       }
     },
     {
       "repo": "vercel/nextjs-subscription-payments",
       "commit": "bdd0813206e4",
+      "stars": 7698,
       "sql_files": 3,
       "files_flagged_per_file": 2,
       "per_file_findings": 14,
-      "final_schema_findings": 10,
+      "final_schema_findings": 9,
       "final_schema_rules": {
         "DEXMOND_RLS_MISSING_FORCE": 5,
-        "DEXMOND_RLS_PERMISSIVE_TRUE": 4,
-        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 1
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 4
+      }
+    },
+    {
+      "repo": "midday-ai/midday",
+      "commit": "51587319f26a",
+      "stars": 15156,
+      "sql_files": 40,
+      "files_flagged_per_file": 4,
+      "per_file_findings": 8,
+      "final_schema_findings": 8,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 6,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 2
+      }
+    },
+    {
+      "repo": "supabase-community/database-build",
+      "commit": "de2c18d36f7f",
+      "stars": 2951,
+      "sql_files": 8,
+      "files_flagged_per_file": 4,
+      "per_file_findings": 8,
+      "final_schema_findings": 8,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 5,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 1,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 2
+      }
+    },
+    {
+      "repo": "supabase-community/supabase-kubernetes",
+      "commit": "14cbe96a17b2",
+      "stars": 847,
+      "sql_files": 12,
+      "files_flagged_per_file": 2,
+      "per_file_findings": 10,
+      "final_schema_findings": 8,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 2,
+        "DEXMOND_RLS_ANON_GRANT": 6
+      }
+    },
+    {
+      "repo": "usebasejump/basejump",
+      "commit": "7a1f95ccef74",
+      "stars": 938,
+      "sql_files": 18,
+      "files_flagged_per_file": 4,
+      "per_file_findings": 7,
+      "final_schema_findings": 7,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 6,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 1
+      }
+    },
+    {
+      "repo": "supabase-community/supabase-by-example",
+      "commit": "a40be7fe6e18",
+      "stars": 59,
+      "sql_files": 45,
+      "files_flagged_per_file": 5,
+      "per_file_findings": 15,
+      "final_schema_findings": 7,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 2,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 5
       }
     },
     {
       "repo": "scosman/CMSaasStarter",
       "commit": "2e61406c0764",
+      "stars": 2375,
       "sql_files": 3,
       "files_flagged_per_file": 2,
       "per_file_findings": 6,
-      "final_schema_findings": 4,
+      "final_schema_findings": 3,
       "final_schema_rules": {
-        "DEXMOND_RLS_MISSING_FORCE": 3,
+        "DEXMOND_RLS_MISSING_FORCE": 3
+      }
+    },
+    {
+      "repo": "supabase-community/chatgpt-your-files",
+      "commit": "005fd90817fa",
+      "stars": 518,
+      "sql_files": 6,
+      "files_flagged_per_file": 1,
+      "per_file_findings": 3,
+      "final_schema_findings": 3,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 2,
         "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 1
       }
     },
     {
       "repo": "supabase-community/nextjs-openai-doc-search",
       "commit": "50d6bb71706b",
+      "stars": 1726,
       "sql_files": 2,
       "files_flagged_per_file": 1,
       "per_file_findings": 2,
@@ -103,6 +315,7 @@
     {
       "repo": "supabase-community/expo-stripe-payments-with-supabase-functions",
       "commit": "5462873f714a",
+      "stars": 126,
       "sql_files": 2,
       "files_flagged_per_file": 2,
       "per_file_findings": 2,
@@ -110,6 +323,26 @@
       "final_schema_rules": {
         "DEXMOND_RLS_MISSING_FORCE": 1
       }
+    },
+    {
+      "repo": "openstatusHQ/openstatus",
+      "commit": "383ac8fa06cb",
+      "stars": 9306,
+      "sql_files": 101,
+      "files_flagged_per_file": 0,
+      "per_file_findings": 0,
+      "final_schema_findings": 0,
+      "final_schema_rules": {}
+    },
+    {
+      "repo": "supabase/auth",
+      "commit": "3272cc4d3e9a",
+      "stars": 2622,
+      "sql_files": 79,
+      "files_flagged_per_file": 0,
+      "per_file_findings": 0,
+      "final_schema_findings": 0,
+      "final_schema_rules": {}
     }
   ]
 }

@@ -80,17 +80,21 @@ git clone --depth 1 https://github.com/docker/mcp-registry.git /tmp/mcp-registry
 node mcp_registry_audit/run_registry_audit.mjs --registry-dir /tmp/mcp-registry
 ```
 
-### D. Real-World Public Audit: 7 Third-Party Open-Source Supabase / PostgreSQL Repos
-Beyond synthetic fixtures, [`supabase_oss_audit/run_supabase_audit.mjs`](supabase_oss_audit/run_supabase_audit.mjs) audited **7 real third-party public GitHub repositories** (`54` non-empty `.sql` files — zero Dexmond-authored fixtures) using Dexmond's deterministic `rls_engine.mjs` (verified SHA-256 parity with `dexmond-gate-action/rls_autofix.mjs`) alongside real Gitleaks (`8.30.1`) and Semgrep (`1.161.0`, `p/security-audit`):
+### D. Real-World Public Audit: 25 Third-Party Open-Source Supabase / PostgreSQL Repos
+Beyond synthetic fixtures, [`supabase_oss_audit/run_supabase_audit.mjs`](supabase_oss_audit/run_supabase_audit.mjs) audited **25 real third-party public GitHub repositories** (`311,319` combined GitHub stars, `1,078` non-empty `.sql` files — zero Dexmond-authored fixtures) using Dexmond's deterministic `rls_engine.mjs` (verified SHA-256 parity with `dexmond-gate-action/rls_autofix.mjs`) alongside real Gitleaks (`8.30.1`) and Semgrep (`1.161.0`, `p/security-audit`):
 
 | Scanner | Real Third-Party Repos | `.sql` Files Audited | Cross-Migration Final-Schema Findings | Per-File Migration Findings |
 |---|---:|---:|---:|---:|
-| **Dexmond RLSGuard (`v1.3.0`)** | 7 | 54 | **113** (7/7 repos) | 168 |
-| **Gitleaks (`8.30.1`)** | 7 | 54 | 0 *(secret scanner; not an RLS auditor)* | 0 |
-| **Semgrep (`1.161.0`, `p/security-audit`)** | 7 | 54 | 0 *(general SAST; no native Supabase RLS rules)* | 0 |
+| **Dexmond RLSGuard (`v1.3.0`)** | 25 | 1,078 | **854** (23/25 repos) | 1,030 |
+| **Gitleaks (`8.30.1`)** | 25 | 1,078 | 2 *(secret scanner; not an RLS auditor)* | 2 |
+| **Semgrep (`1.161.0`, `p/security-audit`)** | 25 | 1,078 | 0 *(general SAST; no native Supabase RLS rules)* | 0 |
 
-- **Top Cross-Migration Rule Hits:** `DEXMOND_RLS_MISSING_FORCE` (48), `DEXMOND_RLS_MISSING_ENABLE` (29), `DEXMOND_RLS_PERMISSIVE_TRUE` (20), `DEXMOND_RLS_ANON_GRANT` (9), `DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH` (7).
-- **Full Per-Repo Table & Methodology:** **[`supabase_oss_audit/REPORT.md`](supabase_oss_audit/REPORT.md)** · **Machine-Readable Results:** **[`supabase_oss_audit/RESULTS.json`](supabase_oss_audit/RESULTS.json)** · **Performance Baseline:** **[`supabase_oss_audit/PERF_BASELINE.json`](supabase_oss_audit/PERF_BASELINE.json)** (`npm run bench:perf` · `npm run verify:rls-parity`).
+- **Cross-Migration Rule Hits:** `DEXMOND_RLS_MISSING_ENABLE` (432), `DEXMOND_RLS_MISSING_FORCE` (205), `DEXMOND_RLS_ANON_GRANT` (111), `DEXMOND_RLS_PERMISSIVE_TRUE` (68), `DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH` (38).
+- **One-Command Reproduction (GitHub Trees API, zero git clones):**
+  ```bash
+  node supabase_oss_audit/run_supabase_audit.mjs --github-repos supabase_oss_audit/REPOS.txt --out-json supabase_oss_audit/RESULTS.json --out-md supabase_oss_audit/REPORT.md
+  ```
+- **Full 25-Repo Table & Methodology:** **[`supabase_oss_audit/REPORT.md`](supabase_oss_audit/REPORT.md)** · **Repo List:** **[`supabase_oss_audit/REPOS.txt`](supabase_oss_audit/REPOS.txt)** · **Machine-Readable Results:** **[`supabase_oss_audit/RESULTS.json`](supabase_oss_audit/RESULTS.json)** · **Performance Baseline:** **[`supabase_oss_audit/PERF_BASELINE.json`](supabase_oss_audit/PERF_BASELINE.json)** (`npm run bench:perf` · `npm run verify:rls-parity`).
 
 ### E. Honest Head-to-Head OSS Scanner Comparison (Gitleaks `8.30.1` & Semgrep `1.161.0`)
 Measured live against the exact same 60 fixtures via [`compare_oss_tools.mjs`](compare_oss_tools.mjs) (`npm run bench:oss`), documenting exact misses and synthetic-corpus caveats:

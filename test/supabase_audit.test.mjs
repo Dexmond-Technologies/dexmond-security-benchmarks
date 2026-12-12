@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regression & Schema Integrity Tests for the 7-Repo Third-Party Supabase OSS Audit
+ * Regression & Schema Integrity Tests for the 25-Repo Third-Party Supabase OSS Audit
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -78,8 +78,17 @@ assert.equal(analyzeSqlRlsAutofix(`${migration1}\n${migration2}`, 'combined.sql'
 // 4. Validate supabase_oss_audit/RESULTS.json schema & mathematical integrity
 const resultsPath = path.join(auditDir, 'RESULTS.json');
 const reportPath = path.join(auditDir, 'REPORT.md');
+const reposListPath = path.join(auditDir, 'REPOS.txt');
 assert.ok(fs.existsSync(resultsPath), 'Missing supabase_oss_audit/RESULTS.json');
 assert.ok(fs.existsSync(reportPath), 'Missing supabase_oss_audit/REPORT.md');
+assert.ok(fs.existsSync(reposListPath), 'Missing supabase_oss_audit/REPOS.txt');
+
+const listedRepos = fs
+  .readFileSync(reposListPath, 'utf8')
+  .split(/\r?\n/)
+  .map((l) => l.replace(/#.*$/, '').trim())
+  .filter(Boolean);
+assert.equal(listedRepos.length, 25, 'Expected 25 repos in supabase_oss_audit/REPOS.txt');
 
 const data = JSON.parse(fs.readFileSync(resultsPath, 'utf8'));
 assert.ok(data && typeof data === 'object', 'RESULTS.json must be a JSON object');
@@ -88,13 +97,14 @@ assert.ok(Array.isArray(data.repos), 'Missing repos array');
 
 const { summary, repos } = data;
 assert.ok(!Number.isNaN(Date.parse(summary.measured_utc)), 'Invalid summary.measured_utc ISO timestamp');
-assert.equal(summary.repos_audited, 7, 'Expected 7 audited third-party repos');
+assert.equal(summary.repos_audited, 25, 'Expected 25 audited third-party repos');
 assert.equal(repos.length, summary.repos_audited, 'repos.length must equal summary.repos_audited');
-assert.equal(summary.repos_with_final_schema_findings, 7);
-assert.equal(summary.sql_files_audited, 54);
-assert.equal(summary.dexmond_rlsguard_final_schema_findings, 113);
-assert.equal(summary.dexmond_rlsguard_per_file_findings, 168);
-assert.equal(summary.gitleaks_sql_findings, 0);
+assert.equal(summary.repos_with_final_schema_findings, 23);
+assert.equal(summary.total_github_stars, 311319);
+assert.equal(summary.sql_files_audited, 1078);
+assert.equal(summary.dexmond_rlsguard_final_schema_findings, 854);
+assert.equal(summary.dexmond_rlsguard_per_file_findings, 1030);
+assert.equal(summary.gitleaks_sql_findings, 2);
 assert.equal(summary.semgrep_sql_findings, 0);
 assert.equal(typeof summary.gitleaks_version, 'string');
 assert.equal(typeof summary.semgrep_version, 'string');
@@ -116,6 +126,7 @@ let repoFinalSum = 0;
 let repoPerFileSum = 0;
 let repoWithFindingsCount = 0;
 let repoSqlFilesSum = 0;
+let repoStarsSum = 0;
 const seenRepos = new Set();
 const recomputedRuleTotals = {};
 
@@ -124,6 +135,7 @@ for (const r of repos) {
   assert.ok(!seenRepos.has(r.repo), `Duplicate repo in RESULTS.json: ${r.repo}`);
   seenRepos.add(r.repo);
   assert.match(r.commit, /^[0-9a-f]{12}$/, `Invalid 12-char commit SHA for ${r.repo}: ${r.commit}`);
+  assert.ok(Number.isInteger(r.stars) && r.stars >= 0, `Invalid stars for ${r.repo}: ${r.stars}`);
   assert.ok(Number.isInteger(r.sql_files) && r.sql_files > 0);
   assert.ok(Number.isInteger(r.files_flagged_per_file) && r.files_flagged_per_file >= 0 && r.files_flagged_per_file <= r.sql_files);
   assert.ok(Number.isInteger(r.per_file_findings) && r.per_file_findings >= 0);
@@ -144,19 +156,22 @@ for (const r of repos) {
   repoSqlFilesSum += r.sql_files;
   repoFinalSum += r.final_schema_findings;
   repoPerFileSum += r.per_file_findings;
+  repoStarsSum += r.stars;
   if (r.final_schema_findings > 0) repoWithFindingsCount++;
 }
 
 assert.equal(repoFinalSum, summary.dexmond_rlsguard_final_schema_findings);
 assert.equal(repoPerFileSum, summary.dexmond_rlsguard_per_file_findings);
 assert.equal(repoWithFindingsCount, summary.repos_with_final_schema_findings);
+assert.equal(repoStarsSum, summary.total_github_stars);
 assert.ok(repoSqlFilesSum >= summary.sql_files_audited, 'Total repo SQL files must be >= non-empty sql_files_audited');
 assert.deepEqual(recomputedRuleTotals, summary.final_schema_rule_totals, 'Recomputed per-rule totals must match summary.final_schema_rule_totals');
 
 // 5. Verify REPORT.md contains every audited repo and key headline metrics
 const reportMd = fs.readFileSync(reportPath, 'utf8');
-assert.ok(reportMd.includes('113'), 'REPORT.md missing 113 cross-migration findings total');
-assert.ok(reportMd.includes('54'), 'REPORT.md missing 54 SQL files count');
+assert.ok(reportMd.includes('854'), 'REPORT.md missing 854 cross-migration findings total');
+assert.ok(reportMd.includes('1078'), 'REPORT.md missing 1078 SQL files count');
+assert.ok(reportMd.includes('311,319'), 'REPORT.md missing combined GitHub stars');
 for (const r of repos) {
   assert.ok(reportMd.includes(r.repo), `REPORT.md missing repo ${r.repo}`);
   assert.ok(reportMd.includes(r.commit), `REPORT.md missing commit ${r.commit}`);
