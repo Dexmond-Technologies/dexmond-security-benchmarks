@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "measured_utc": "2026-12-12T00:42:19.390Z",
+    "repos_audited": 7,
+    "repos_with_final_schema_findings": 7,
+    "sql_files_audited": 54,
+    "dexmond_rlsguard_final_schema_findings": 113,
+    "dexmond_rlsguard_per_file_findings": 168,
+    "gitleaks_sql_findings": 0,
+    "semgrep_sql_findings": 0,
+    "gitleaks_version": "8.30.1",
+    "semgrep_version": "1.161.0",
+    "final_schema_rule_totals": {
+      "DEXMOND_RLS_MISSING_FORCE": 48,
+      "DEXMOND_RLS_PERMISSIVE_TRUE": 20,
+      "DEXMOND_RLS_ANON_GRANT": 9,
+      "DEXMOND_RLS_MISSING_ENABLE": 29,
+      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 7
+    },
+    "per_file_rule_totals": {
+      "DEXMOND_RLS_MISSING_FORCE": 65,
+      "DEXMOND_RLS_PERMISSIVE_TRUE": 20,
+      "DEXMOND_RLS_ANON_GRANT": 9,
+      "DEXMOND_RLS_MISSING_ENABLE": 69,
+      "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 5
+    }
+  },
+  "repos": [
+    {
+      "repo": "gronxb/hot-updater",
+      "commit": "ae77014a0cae",
+      "sql_files": 6,
+      "files_flagged_per_file": 6,
+      "per_file_findings": 98,
+      "final_schema_findings": 58,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_ENABLE": 29,
+        "DEXMOND_RLS_MISSING_FORCE": 29
+      }
+    },
+    {
+      "repo": "akdeb/ElatoAI",
+      "commit": "f363ba2e7f04",
+      "sql_files": 14,
+      "files_flagged_per_file": 1,
+      "per_file_findings": 26,
+      "final_schema_findings": 26,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 6,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 11,
+        "DEXMOND_RLS_ANON_GRANT": 9
+      }
+    },
+    {
+      "repo": "supabase-community/supabase-by-example",
+      "commit": "a40be7fe6e18",
+      "sql_files": 45,
+      "files_flagged_per_file": 5,
+      "per_file_findings": 20,
+      "final_schema_findings": 12,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 2,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 5,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 5
+      }
+    },
+    {
+      "repo": "vercel/nextjs-subscription-payments",
+      "commit": "bdd0813206e4",
+      "sql_files": 3,
+      "files_flagged_per_file": 2,
+      "per_file_findings": 14,
+      "final_schema_findings": 10,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 5,
+        "DEXMOND_RLS_PERMISSIVE_TRUE": 4,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 1
+      }
+    },
+    {
+      "repo": "scosman/CMSaasStarter",
+      "commit": "2e61406c0764",
+      "sql_files": 3,
+      "files_flagged_per_file": 2,
+      "per_file_findings": 6,
+      "final_schema_findings": 4,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 3,
+        "DEXMOND_SQL_SECURITY_DEFINER_SEARCH_PATH": 1
+      }
+    },
+    {
+      "repo": "supabase-community/nextjs-openai-doc-search",
+      "commit": "50d6bb71706b",
+      "sql_files": 2,
+      "files_flagged_per_file": 1,
+      "per_file_findings": 2,
+      "final_schema_findings": 2,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 2
+      }
+    },
+    {
+      "repo": "supabase-community/expo-stripe-payments-with-supabase-functions",
+      "commit": "5462873f714a",
+      "sql_files": 2,
+      "files_flagged_per_file": 2,
+      "per_file_findings": 2,
+      "final_schema_findings": 1,
+      "final_schema_rules": {
+        "DEXMOND_RLS_MISSING_FORCE": 1
+      }
+    }
+  ]
+}

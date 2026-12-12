@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "measured_utc": "2026-12-12T01:04:05.895Z",
+  "environment": {
+    "node_version": "v24.22.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu_count": 8
+  },
+  "rls_engine": {
+    "supabase_rls_15_fixtures_batch": {
+      "benchmark": "rls_engine: 15-fixture corpus batch",
+      "iterations": 400,
+      "ops_per_iteration": 15,
+      "p50_ms": 0.1831,
+      "p95_ms": 0.2941,
+      "p99_ms": 0.9546,
+      "mean_ms": 0.2121,
+      "ops_per_sec": 69845.3
+    },
+    "medium_migration_15_tables": {
+      "bytes": 5050,
+      "benchmark": "rls_engine: medium migration (15 tables)",
+      "iterations": 300,
+      "ops_per_iteration": 1,
+      "p50_ms": 0.2781,
+      "p95_ms": 0.4785,
+      "p99_ms": 0.7522,
+      "mean_ms": 0.3266,
+      "ops_per_sec": 3046.8
+    },
+    "large_migration_100_tables": {
+      "bytes": 33877,
+      "benchmark": "rls_engine: large migration (100 tables)",
+      "iterations": 120,
+      "ops_per_iteration": 1,
+      "p50_ms": 1.3403,
+      "p95_ms": 2.3064,
+      "p99_ms": 3.2071,
+      "mean_ms": 1.5651,
+      "ops_per_sec": 638.1
+    }
+  },
+  "benchmark_runner": {
+    "full_60_fixture_suite": {
+      "benchmark": "benchmark_runner: full 60-fixture local baseline",
+      "iterations": 400,
+      "ops_per_iteration": 60,
+      "p50_ms": 0.3519,
+      "p95_ms": 0.7474,
+      "p99_ms": 0.9597,
+      "mean_ms": 0.3649,
+      "ops_per_sec": 163622.9
+    },
+    "by_category": {
+      "supabase_rls": {
+        "benchmark": "benchmark_runner: supabase_rls (15 fixtures)",
+        "iterations": 400,
+        "ops_per_iteration": 15,
+        "p50_ms": 0.0322,
+        "p95_ms": 0.0424,
+        "p99_ms": 0.0721,
+        "mean_ms": 0.0359,
+        "ops_per_sec": 412295.6
+      },
+      "secrets_dlp": {
+        "benchmark": "benchmark_runner: secrets_dlp (15 fixtures)",
+        "iterations": 400,
+        "ops_per_iteration": 15,
+        "p50_ms": 0.0371,
+        "p95_ms": 0.0562,
+        "p99_ms": 0.2551,
+        "mean_ms": 0.0434,
+        "ops_per_sec": 341861.8
+      },
+      "cwe_17": {
+        "benchmark": "benchmark_runner: cwe_17 (15 fixtures)",
+        "iterations": 400,
+        "ops_per_iteration": 15,
+        "p50_ms": 0.0335,
+        "p95_ms": 0.0487,
+        "p99_ms": 0.2937,
+        "mean_ms": 0.04,
+        "ops_per_sec": 369978
+      },
+      "mcp_2025_06_18": {
+        "benchmark": "benchmark_runner: mcp_2025_06_18 (15 fixtures)",
+        "iterations": 400,
+        "ops_per_iteration": 15,
+        "p50_ms": 0.0178,
+        "p95_ms": 0.0321,
+        "p99_ms": 0.0586,
+        "mean_ms": 0.0217,
+        "ops_per_sec": 673031.8
+      }
+    }
+  }
+}
