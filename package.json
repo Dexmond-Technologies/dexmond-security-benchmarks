@@ -13,7 +13,7 @@
     "bench:oss": "node compare_oss_tools.mjs --out-json OSS_COMPARISON.json --out-md OSS_COMPARISON.md",
     "bench:perf": "node scripts/perf_benchmark.mjs",
     "verify:rls-parity": "node scripts/verify_rls_parity.mjs",
-    "test": "node test/benchmark.test.mjs && node test/registry_audit.test.mjs && node test/supabase_audit.test.mjs && node scripts/verify_rls_parity.mjs"
+    "test": "node test/benchmark.test.mjs && node test/registry_audit.test.mjs && node test/supabase_audit.test.mjs && node test/sprint7_security.test.mjs && node scripts/verify_rls_parity.mjs"
   },
   "keywords": [
     "security",

@@ -149,14 +149,40 @@ async function sleep(ms) {
   await new Promise((r) => setTimeout(r, ms));
 }
 
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+
+export function validateApiBase(rawBase) {
+  const cleaned = String(rawBase || 'https://dexmond.com').trim().replace(/\/+$/, '');
+  const parsed = new URL(cleaned);
+  if (parsed.username || parsed.password) throw new Error('Refusing apiBase with embedded credentials');
+  if (parsed.search || parsed.hash) throw new Error('Refusing apiBase with query string or fragment');
+  const host = parsed.hostname.toLowerCase();
+  if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && LOOPBACK_HOSTS.has(host))) {
+    throw new Error(`Refusing non-HTTPS apiBase: ${cleaned}`);
+  }
+  return cleaned;
+}
+
+export function scrubSecrets(text, secrets = []) {
+  let out = String(text ?? '');
+  for (const s of secrets) {
+    if (typeof s === 'string' && s.length >= 6) out = out.split(s).join('[REDACTED]');
+  }
+  return out.replace(/\b(?:dxk?_(?:live|test)_[A-Za-z0-9_-]{8,})\b/g, '[REDACTED]');
+}
+
 export async function callLiveDexmond(mode, service, operation, input, { apiBase, apiKey }) {
+  const safeBase = validateApiBase(apiBase);
   const isDemo = mode === 'live-demo';
-  const url = isDemo ? `${apiBase}/api/demo.php` : `${apiBase}/api/v1/commerce.php`;
+  const url = isDemo ? `${safeBase}/api/demo.php` : `${safeBase}/api/v1/commerce.php`;
   const headers = { 'Content-Type': 'application/json' };
   let payload;
   if (isDemo) {
     payload = { demo: `${service}.${operation}`, input };
   } else {
+    if (/[\r\n\0]/.test(String(apiKey || ''))) {
+      throw new Error('Control characters rejected in DEXMOND_API_KEY');
+    }
     headers['X-API-Key'] = apiKey;
     headers['Idempotency-Key'] = 'bench-' + crypto.randomBytes(8).toString('hex');
     payload = { service, operation, input };
@@ -164,6 +190,7 @@ export async function callLiveDexmond(mode, service, operation, input, { apiBase
 
   const res = await fetch(url, {
     method: 'POST',
+    redirect: 'error',
     headers,
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(15000),
@@ -181,7 +208,7 @@ export async function callLiveDexmond(mode, service, operation, input, { apiBase
   }
 
   if (!res.ok || !json.ok) {
-    return { ok: false, error: json.error || `HTTP ${res.status}`, source: mode };
+    return { ok: false, error: scrubSecrets(json.error || `HTTP ${res.status}`, [apiKey]), source: mode };
   }
 
   const findings = json.data?.findings || json.data?.static_findings || [];

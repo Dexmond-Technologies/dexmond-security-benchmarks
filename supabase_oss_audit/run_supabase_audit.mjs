@@ -26,10 +26,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { analyzeSqlRlsAutofix } from './rls_engine.mjs';
 
 function walkSqlFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) continue;
     if (entry.name.startsWith('.') || entry.name === 'node_modules' || entry.name === 'vendor' || entry.name === 'dist') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walkSqlFiles(full, out);
@@ -78,8 +80,32 @@ function isIncludedSqlPath(relPath) {
   return !parts.some((p) => p.startsWith('.') || p === 'node_modules' || p === 'vendor' || p === 'dist');
 }
 
+const SAFE_REPO_SLUG_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+
+export function validateRepoSlug(slug) {
+  const s = String(slug || '').trim();
+  if (!SAFE_REPO_SLUG_RE.test(s) || s.includes('..')) {
+    throw new Error(`Invalid GitHub repository slug: "${s}"`);
+  }
+  return s;
+}
+
+export function resolveConfinedRepoFile(repoDir, relPath) {
+  const normalized = String(relPath || '').replace(/\\/g, '/');
+  if (!normalized || normalized.startsWith('/') || normalized.includes('\0') || normalized.split('/').includes('..')) {
+    throw new Error(`Disallowed relative path in repo archive: "${relPath}"`);
+  }
+  const base = path.resolve(repoDir);
+  const dest = path.resolve(base, normalized);
+  const rel = path.relative(base, dest);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Path escapes repository directory: "${relPath}"`);
+  }
+  return dest;
+}
+
 async function fetchJson(url, headers, timeoutMs = 15000) {
-  const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) {
     throw new Error(`GitHub API ${res.status} for ${url}`);
   }
@@ -87,7 +113,7 @@ async function fetchJson(url, headers, timeoutMs = 15000) {
 }
 
 async function fetchText(url, headers, timeoutMs = 15000) {
-  const res = await fetch(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} for ${url}`);
   }
@@ -101,16 +127,18 @@ async function fetchGithubReposToDir(repoSlugs, tmpDir, maxSqlPerRepo = 250) {
     'User-Agent': 'dexmond-security-benchmarks/supabase-oss-audit',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
+  // Do NOT forward personal GitHub tokens to raw.githubusercontent.com for public repos unless explicitly opted in
   const rawHeaders = {
     'User-Agent': 'dexmond-security-benchmarks/supabase-oss-audit',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...(token && process.env.GITHUB_RAW_AUTH === '1' ? { Authorization: `Bearer ${token}` } : {}),
   };
 
   const repoMeta = new Map();
 
-  for (const slug of repoSlugs) {
+  for (const rawSlug of repoSlugs) {
+    const slug = validateRepoSlug(rawSlug);
     const info = await fetchJson(`https://api.github.com/repos/${slug}`, apiHeaders);
-    const fullName = info.full_name;
+    const fullName = validateRepoSlug(info.full_name);
     const defaultBranch = info.default_branch;
     const stars = Number.isInteger(info.stargazers_count) ? info.stargazers_count : 0;
 
@@ -138,7 +166,7 @@ async function fetchGithubReposToDir(repoSlugs, tmpDir, maxSqlPerRepo = 250) {
       continue;
     }
 
-    const dirName = fullName.replace('/', '__');
+    const dirName = fullName.replace(/\//g, '__');
     const repoDir = path.join(tmpDir, dirName);
     fs.mkdirSync(repoDir, { recursive: true });
 
@@ -147,13 +175,13 @@ async function fetchGithubReposToDir(repoSlugs, tmpDir, maxSqlPerRepo = 250) {
       const batch = sqlPaths.slice(i, i + CONCURRENCY);
       await Promise.all(
         batch.map(async (relPath) => {
+          const dest = resolveConfinedRepoFile(repoDir, relPath);
           const encodedPath = relPath
             .split('/')
             .map((seg) => encodeURIComponent(seg))
             .join('/');
           const rawUrl = `https://raw.githubusercontent.com/${fullName}/${fullSha}/${encodedPath}`;
           const content = await fetchText(rawUrl, rawHeaders);
-          const dest = path.join(repoDir, relPath);
           fs.mkdirSync(path.dirname(dest), { recursive: true });
           fs.writeFileSync(dest, content, 'utf8');
         })
@@ -422,7 +450,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

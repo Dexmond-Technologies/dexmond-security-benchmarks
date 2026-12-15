@@ -32,27 +32,42 @@ function loadCategory(file) {
   return JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, file), 'utf8'));
 }
 
-function materializeFixture(category, fx, dir) {
+const SAFE_FIXTURE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
+export function materializeFixture(category, fx, dir) {
+  const id = String(fx?.id || '').trim();
+  if (!SAFE_FIXTURE_ID_RE.test(id)) {
+    throw new Error(`Invalid fixture id: "${id}"`);
+  }
+  const baseDir = path.resolve(dir);
+  const safePath = (ext) => {
+    const p = path.resolve(baseDir, `${id}.${ext}`);
+    const rel = path.relative(baseDir, p);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
+      throw new Error(`Fixture path escaped target directory: "${id}"`);
+    }
+    return p;
+  };
   if (category === 'secrets_dlp') {
     const content = Array.isArray(fx.payload_parts) ? fx.payload_parts.join('') : String(fx.text || fx.payload || '');
-    const p = path.join(dir, `${fx.id}.env`);
+    const p = safePath('env');
     fs.writeFileSync(p, content + '\n', 'utf8');
     return p;
   }
   if (category === 'supabase_rls') {
-    const p = path.join(dir, `${fx.id}.sql`);
+    const p = safePath('sql');
     fs.writeFileSync(p, String(fx.sql || '') + '\n', 'utf8');
     return p;
   }
   if (category === 'cwe_17') {
     const extMap = { js: 'js', javascript: 'js', ts: 'ts', py: 'py', python: 'py', php: 'php' };
     const ext = extMap[String(fx.language || 'js').toLowerCase()] || 'js';
-    const p = path.join(dir, `${fx.id}.${ext}`);
+    const p = safePath(ext);
     fs.writeFileSync(p, String(fx.code || '') + '\n', 'utf8');
     return p;
   }
   if (category === 'mcp_2025_06_18') {
-    const p = path.join(dir, `${fx.id}.json`);
+    const p = safePath('json');
     fs.writeFileSync(p, JSON.stringify({ tools: fx.tools || [] }, null, 2) + '\n', 'utf8');
     return p;
   }
@@ -160,16 +175,17 @@ function main() {
     { key: 'mcp_2025_06_18', file: 'mcp_2025_06_18.json' },
   ];
 
-  // Run Dexmond's own local-baseline directly via run_benchmark.mjs --out
+  // Run Dexmond's own local-baseline directly via run_benchmark.mjs --out inside a private mkdtemp dir (no predictable /tmp race)
   let dexmondBaseline = null;
-  const dexTmpOut = path.join(os.tmpdir(), `dex-baseline-${process.pid}.json`);
+  const dexTmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dex-baseline-'));
+  const dexTmpOut = path.join(dexTmpDir, 'baseline.json');
   try {
     execFileSync(process.execPath, [path.join(__dirname, 'run_benchmark.mjs'), '--mode', 'local-baseline', '--out', dexTmpOut], { encoding: 'utf8' });
     dexmondBaseline = JSON.parse(fs.readFileSync(dexTmpOut, 'utf8'));
   } catch (e) {
     console.error('Failed to run Dexmond local-baseline:', e.message);
   } finally {
-    try { fs.rmSync(dexTmpOut, { force: true }); } catch {}
+    try { fs.rmSync(dexTmpDir, { recursive: true, force: true }); } catch {}
   }
 
   const comparison = {
@@ -270,4 +286,6 @@ function main() {
   console.log(md);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main();
+}
