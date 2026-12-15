@@ -131,9 +131,27 @@ export function scanTextForPoisoning(text) {
   return hits;
 }
 
+function readConfinedNonSymlinkFile(filePath, baseDir) {
+  const st = fs.lstatSync(filePath);
+  if (st.isSymbolicLink() || !st.isFile()) {
+    throw new Error(`Refusing symlink or non-regular file: ${filePath}`);
+  }
+  const realBase = fs.realpathSync(baseDir);
+  const realFile = fs.realpathSync(filePath);
+  const rel = path.relative(realBase, realFile);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`File escapes registry server directory: ${filePath}`);
+  }
+  return fs.readFileSync(realFile, 'utf8');
+}
+
 export function auditServer(dirName, serverDir) {
+  const dirSt = fs.lstatSync(serverDir);
+  if (dirSt.isSymbolicLink() || !dirSt.isDirectory()) {
+    throw new Error(`Refusing symlink server directory: ${serverDir}`);
+  }
   const yamlPath = path.join(serverDir, 'server.yaml');
-  const rawYaml = fs.readFileSync(yamlPath, 'utf8');
+  const rawYaml = readConfinedNonSymlinkFile(yamlPath, serverDir);
   const meta = parseServerYaml(rawYaml);
   const findings = [];
 
@@ -213,7 +231,7 @@ export function auditServer(dirName, serverDir) {
   let unannotatedDestructive = 0;
   if (fs.existsSync(toolsPath)) {
     try {
-      const parsed = JSON.parse(fs.readFileSync(toolsPath, 'utf8'));
+      const parsed = JSON.parse(readConfinedNonSymlinkFile(toolsPath, serverDir));
       const tools = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.tools) ? parsed.tools : []);
       toolsCount = tools.length;
       for (const t of tools) {
